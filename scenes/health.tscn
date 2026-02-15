@@ -1,0 +1,112 @@
+[gd_scene load_steps=3 format=3 uid="uid://cerax0kvuww46"]
+
+[ext_resource type="Texture2D" uid="uid://b1ohp1807orbb" path="res://sprites/hearts.png" id="1_2rad1"]
+[ext_resource type="Texture2D" uid="uid://clloxyd3cg3su" path="res://sprites/frame_hearts.png" id="2_58c75"]
+
+[node name="health_bar" type="Node2D"]
+
+[node name="ColorRect3" type="ColorRect" parent="."]
+z_index = 5
+offset_left = 100.0
+offset_top = 2.0
+offset_right = 103.0
+offset_bottom = 46.0
+color = Color(0.15127608, 0.15127608, 0.15127608, 1)
+
+[node name="ColorRect4" type="ColorRect" parent="."]
+z_index = 5
+offset_left = 100.0
+offset_top = 2.0
+offset_right = 103.0
+offset_bottom = 46.0
+color = Color(0.15127608, 0.15127608, 0.15127608, 1)
+
+[node name="ColorRect5" type="ColorRect" parent="."]
+z_index = 5
+offset_left = 151.0
+offset_top = 2.0
+offset_right = 154.0
+offset_bottom = 46.0
+color = Color(0.15127608, 0.15127608, 0.15127608, 1)
+
+[node name="HBoxContainer" type="HBoxContainer" parent="."]
+offset_right = 104.0
+offset_bottom = 50.0
+pivot_offset = Vector2(79, 25)
+
+[node name="Control" type="Control" parent="HBoxContainer"]
+custom_minimum_size = Vector2(47, 0)
+layout_mode = 2
+
+[node name="Node2D" type="Node2D" parent="HBoxContainer/Control"]
+position = Vector2(25, 25)
+
+[node name="Hearts" type="Sprite2D" parent="HBoxContainer/Control/Node2D"]
+z_index = 4
+texture = ExtResource("1_2rad1")
+
+[node name="FrameHearts" type="Sprite2D" parent="HBoxContainer/Control/Node2D"]
+z_index = 6
+texture = ExtResource("2_58c75")
+
+[node name="Control2" type="Control" parent="HBoxContainer"]
+custom_minimum_size = Vector2(47, 0)
+layout_mode = 2
+
+[node name="Node2D" type="Node2D" parent="HBoxContainer/Control2"]
+position = Vector2(25, 25)
+
+[node name="Hearts" type="Sprite2D" parent="HBoxContainer/Control2/Node2D"]
+z_index = 4
+texture = ExtResource("1_2rad1")
+
+[node name="FrameHearts" type="Sprite2D" parent="HBoxContainer/Control2/Node2D"]
+z_index = 6
+texture = ExtResource("2_58c75")
+
+[node name="ColorRect2" type="ColorRect" parent="HBoxContainer/Control2"]
+z_index = 5
+layout_mode = 0
+offset_left = -2.0
+offset_top = 2.0
+offset_right = 1.0
+offset_bottom = 46.0
+color = Color(0.15127608, 0.15127608, 0.15127608, 1)
+
+[node name="Control3" type="Control" parent="HBoxContainer"]
+custom_minimum_size = Vector2(47, 0)
+layout_mode = 2
+
+[node name="Node2D" type="Node2D" parent="HBoxContainer/Control3"]
+position = Vector2(25, 25)
+
+[node name="Hearts" type="Sprite2D" parent="HBoxContainer/Control3/Node2D"]
+z_index = 4
+texture = ExtResource("1_2rad1")
+
+[node name="FrameHearts" type="Sprite2D" parent="HBoxContainer/Control3/Node2D"]
+z_index = 6
+texture = ExtResource("2_58c75")
+
+[node name="Control4" type="Control" parent="HBoxContainer"]
+custom_minimum_size = Vector2(47, 0)
+layout_mode = 2
+
+[node name="Node2D" type="Node2D" parent="HBoxContainer/Control4"]
+position = Vector2(25, 25)
+
+[node name="Hearts" type="Sprite2D" parent="HBoxContainer/Control4/Node2D"]
+z_index = 4
+texture = ExtResource("1_2rad1")
+
+[node name="FrameHearts" type="Sprite2D" parent="HBoxContainer/Control4/Node2D"]
+z_index = 6
+texture = ExtResource("2_58c75")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+z_index = 4
+offset_left = 196.0
+offset_top = 2.0
+offset_right = 201.0
+offset_bottom = 46.0
+color = Color(0, 0, 0, 0.85882354)

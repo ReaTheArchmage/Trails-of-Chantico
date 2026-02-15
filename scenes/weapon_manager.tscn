@@ -1,0 +1,27 @@
+[gd_scene load_steps=6 format=3 uid="uid://cf61g7hhbkoqd"]
+
+[ext_resource type="Script" uid="uid://ciu0rl7wwi36x" path="res://scripts/weapon_manager.gd" id="1_wrmxl"]
+[ext_resource type="Script" uid="uid://duleqmg4pauth" path="res://scripts/gun.gd" id="2_2pya7"]
+[ext_resource type="PackedScene" uid="uid://mtj5ugeu35b5" path="res://scenes/projectiles/projectile.tscn" id="3_8hw30"]
+[ext_resource type="Script" uid="uid://dgxxha58s4sh8" path="res://scripts/damage_manager.gd" id="4_u865a"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_8hw30"]
+radius = 799.7406
+
+[node name="weapon_manager" type="Node"]
+script = ExtResource("1_wrmxl")
+
+[node name="weapon1" type="Node2D" parent="." node_paths=PackedStringArray("detection_area", "damage_calculator")]
+script = ExtResource("2_2pya7")
+detection_area = NodePath("../Area2D")
+projectile_scene = ExtResource("3_8hw30")
+damage_calculator = NodePath("damageManager")
+
+[node name="damageManager" type="Node" parent="weapon1"]
+script = ExtResource("4_u865a")
+base_damage = 400
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("CircleShape2D_8hw30")

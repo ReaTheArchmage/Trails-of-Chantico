@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=3 uid="uid://d1c2v6s5lv5ft"]
+
+[ext_resource type="PackedScene" uid="uid://caravv4kpms15" path="res://scenes/projectiles/projectile_automatic.tscn" id="1_s3q3c"]
+[ext_resource type="Texture2D" uid="uid://cn6aal1iwcl1k" path="res://sprites/export/sharpZ_ball.png" id="2_bnr5y"]
+
+[node name="projectile" instance=ExtResource("1_s3q3c")]
+
+[node name="projectile_collider" parent="projectile_area2D" index="1"]
+z_index = 1
+position = Vector2(6, 0)
+
+[node name="Sprite2D" parent="." index="1"]
+texture = ExtResource("2_bnr5y")

@@ -1,0 +1,9 @@
+[gd_scene load_steps=3 format=3 uid="uid://d2k7ivtrmj6nb"]
+
+[ext_resource type="Script" uid="uid://bbuc5cacsk4fl" path="res://scripts/shooter.gd" id="1_cfffo"]
+[ext_resource type="PackedScene" uid="uid://bx604i3sa2cst" path="res://scenes/projectiles/projectile1.tscn" id="2_gwfdq"]
+
+[node name="shooter" type="Node2D"]
+script = ExtResource("1_cfffo")
+projectile_scene = ExtResource("2_gwfdq")
+fire_rate = 20.0

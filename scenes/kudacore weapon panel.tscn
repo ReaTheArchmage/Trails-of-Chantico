@@ -1,0 +1,50 @@
+[gd_scene load_steps=2 format=3 uid="uid://b3u11u5smwnsu"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_d3v6d"]
+
+[node name="Kudacore" type="Node2D"]
+
+[node name="ColorRect" type="ColorRect" parent="."]
+offset_left = 610.3246
+offset_top = 363.2646
+offset_right = 672.35443
+offset_bottom = 426.86133
+scale = Vector2(-19.639042, -8.14794)
+color = Color(0, 0, 0, 1)
+
+[node name="Label" type="Label" parent="."]
+offset_left = -113.00003
+offset_top = -160.0
+offset_right = -26.00003
+offset_bottom = -137.0
+scale = Vector2(2.6741362, 2.6741362)
+text = "KUDACORE"
+label_settings = SubResource("LabelSettings_d3v6d")
+
+[node name="Label3" type="Label" parent="."]
+offset_left = -603.0
+offset_top = -79.00001
+offset_right = -291.36487
+offset_bottom = 99.99999
+scale = Vector2(1.6333203, 1.6333203)
+text = "PRIMARY FIRE:
+Fires bullets constantly, aims for the
+closest enemy. Scales well with area.
+PROJECTILE SPEED: 6
+BASE DAMAGE: 50
+CRITICAL CHANCE: 30%
+CRITICAL DAMAGE: C Tier"
+label_settings = SubResource("LabelSettings_d3v6d")
+
+[node name="Label4" type="Label" parent="."]
+offset_left = -6.1035156e-05
+offset_top = -72.0
+offset_right = 311.63507
+offset_bottom = 107.0
+scale = Vector2(1.6333203, 1.6333203)
+text = "SECONDARY FIRE:
+Static projectiles that deal area damage.
+High base damage.
+BASE DAMAGE: 150
+CRITICAL CHANCE: 0%"
+label_settings = SubResource("LabelSettings_d3v6d")

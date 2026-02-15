@@ -1,0 +1,176 @@
+[gd_scene load_steps=23 format=3 uid="uid://fi41hi4sdsxy"]
+
+[ext_resource type="Script" uid="uid://cuisv0eaxxk84" path="res://scripts/enemy.gd" id="1_iutot"]
+[ext_resource type="Texture2D" uid="uid://bw3occg2uwesd" path="res://sprites/boss-spritesheet.png" id="1_mvajf"]
+[ext_resource type="Texture2D" uid="uid://dfh4k5ry52mjb" path="res://sprites/boss-spritesheet-2.png" id="2_g5ahs"]
+[ext_resource type="Shader" uid="uid://ch7u7xx4r8bd" path="res://scripts/shaders/dark_demon2.gdshader" id="2_pj5ix"]
+[ext_resource type="Texture2D" uid="uid://ymryrq5lg0qf" path="res://sprites/boss-spritesheet-neck.png" id="3_2v2h7"]
+[ext_resource type="Script" uid="uid://qhni3r8hry1t" path="res://scenes/health_boss.gd" id="3_pj5ix"]
+[ext_resource type="Script" uid="uid://c3jtw35x2lqau" path="res://scripts/eye_movement.gd" id="4_6mr62"]
+[ext_resource type="Script" uid="uid://jovq1e0gqgud" path="res://scripts/enemy_health.gd" id="5_6mr62"]
+[ext_resource type="Script" uid="uid://5vlisqedhdaj" path="res://scripts/boss_gun.gd" id="9_u8aix"]
+[ext_resource type="PackedScene" uid="uid://dj7rkcvhlsncq" path="res://scenes/boss_projectile.tscn" id="10_a8hab"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_iutot"]
+size = Vector2(404, 430)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_agxd2"]
+shader = ExtResource("2_pj5ix")
+shader_parameter/wave_speed = 1.12400005339
+shader_parameter/wave_amplitude = 0.00800000038
+shader_parameter/wave_frequency = 6.6650003165875
+shader_parameter/recursion_depth = 2
+shader_parameter/recursion_scale = 0.6
+shader_parameter/chromatic_aberration = 0.10000000149012
+shader_parameter/rainbow_intensity = 0.774000036765
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iutot"]
+atlas = ExtResource("1_mvajf")
+region = Rect2(0, 0, 636, 674)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_pj5ix"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_iutot")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 0.1
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pj5ix"]
+atlas = ExtResource("3_2v2h7")
+region = Rect2(0, 0, 139, 214)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_u8aix"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pj5ix")
+}],
+"loop": false,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u8aix"]
+atlas = ExtResource("2_g5ahs")
+region = Rect2(0, 0, 636, 674)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a8hab"]
+atlas = ExtResource("2_g5ahs")
+region = Rect2(636, 0, 636, 674)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rldfr"]
+atlas = ExtResource("2_g5ahs")
+region = Rect2(1272, 0, 636, 674)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3vclj"]
+atlas = ExtResource("2_g5ahs")
+region = Rect2(1908, 0, 636, 674)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_jh3m7"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u8aix")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a8hab")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rldfr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3vclj")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_a8hab"]
+radius = 550.1309
+
+[node name="RigidBody2D" type="RigidBody2D" node_paths=PackedStringArray("enemy_health", "sprite") groups=["damage", "enemy"]]
+z_index = 30
+script = ExtResource("1_iutot")
+enemy_health = NodePath("Boss")
+sprite = NodePath("Boss/Node2D2/body")
+
+[node name="Boss" type="Area2D" parent="." node_paths=PackedStringArray("enemy") groups=["damage", "enemy"]]
+scale = Vector2(2.5536182, 2.5536182)
+script = ExtResource("5_6mr62")
+enemy = NodePath("..")
+max_hp = 9999
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Boss"]
+position = Vector2(-1, 14)
+shape = SubResource("RectangleShape2D_iutot")
+debug_color = Color(1.9146838, 0, 0.8267584, 0.03529412)
+
+[node name="ColorRect" type="ColorRect" parent="Boss" node_paths=PackedStringArray("boss")]
+z_index = 3
+offset_left = -181.31143
+offset_top = 189.9266
+offset_right = 180.91977
+offset_bottom = 200.26936
+color = Color(0.69, 0, 0, 0.90588236)
+script = ExtResource("3_pj5ix")
+boss = NodePath("..")
+
+[node name="Node2D2" type="Node2D" parent="Boss"]
+scale = Vector2(0.39160123, 0.39160123)
+
+[node name="body" type="AnimatedSprite2D" parent="Boss/Node2D2"]
+z_index = 2
+material = SubResource("ShaderMaterial_agxd2")
+scale = Vector2(2.5536182, 2.5536182)
+sprite_frames = SubResource("SpriteFrames_pj5ix")
+animation = &"idle"
+autoplay = "idle"
+frame_progress = 0.3085082
+
+[node name="body2" type="AnimatedSprite2D" parent="Boss/Node2D2/body"]
+modulate = Color(0, 0, 0, 0.3882353)
+z_index = -1
+position = Vector2(-466.00543, 151.94127)
+skew = -1.1693707
+sprite_frames = SubResource("SpriteFrames_pj5ix")
+animation = &"idle"
+autoplay = "idle"
+frame_progress = 0.11271695
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Boss/Node2D2"]
+z_index = 2
+scale = Vector2(2.5536182, 2.5536182)
+sprite_frames = SubResource("SpriteFrames_u8aix")
+autoplay = "default"
+script = ExtResource("4_6mr62")
+max_distance = 100.0
+speed = 300.0
+
+[node name="eye" type="AnimatedSprite2D" parent="Boss/Node2D2"]
+z_index = 2
+scale = Vector2(2.5536182, 2.5536182)
+sprite_frames = SubResource("SpriteFrames_jh3m7")
+autoplay = "default"
+frame_progress = 0.026860118
+script = ExtResource("4_6mr62")
+max_distance = 200.0
+speed = 300.0
+
+[node name="Node2D" type="Node2D" parent="."]
+script = ExtResource("9_u8aix")
+bullet_scene = ExtResource("10_a8hab")
+num_bullets = 5
+bullet_speed = 600.0
+rotation_per_shot = 20.0
+spawn_radius = 300.0
+cooldown_duration = 11.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 54)
+shape = SubResource("CircleShape2D_a8hab")
+debug_color = Color(1, 0.9666667, 0, 0.41960785)

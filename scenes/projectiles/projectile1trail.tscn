@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3 uid="uid://rhcatr5g0diu"]
+
+[ext_resource type="PackedScene" uid="uid://bx604i3sa2cst" path="res://scenes/projectiles/projectile1.tscn" id="1_mnbli"]
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_dgacj"]
+particle_flag_disable_z = true
+gravity = Vector3(0, 98, 0)
+scale_min = 14.509999
+scale_max = 14.509999
+
+[node name="projectile" instance=ExtResource("1_mnbli")]
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="." index="2"]
+position = Vector2(0, -14)
+process_material = SubResource("ParticleProcessMaterial_dgacj")

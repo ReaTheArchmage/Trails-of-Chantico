@@ -1,0 +1,48 @@
+[gd_scene load_steps=6 format=3 uid="uid://mtj5ugeu35b5"]
+
+[ext_resource type="Script" uid="uid://dgxxha58s4sh8" path="res://scripts/damage_manager.gd" id="1_softn"]
+[ext_resource type="Texture2D" uid="uid://tbfajjp508gl" path="res://sprites/projectile1.png" id="2_q3m7n"]
+[ext_resource type="Script" uid="uid://c5rvvnxwtyvc6" path="res://scripts/collision_check.gd" id="2_softn"]
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_c8fcr"]
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(17.69, 1, 1)
+inherit_velocity_ratio = 0.577
+velocity_pivot = Vector3(20.41, 0, 0)
+spread = 87.353
+flatness = 1.0
+initial_velocity_max = 140.45
+gravity = Vector3(0, 98, 0)
+scale_max = 12.24
+color = Color(1, 0, 0, 1)
+hue_variation_min = -0.28000003
+hue_variation_max = -2.2351742e-08
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_q3m7n"]
+radius = 26.019224
+
+[node name="projectile" type="Node2D" groups=["damage"]]
+
+[node name="projectile_graphic" type="Node2D" parent="."]
+scale = Vector2(1.3, 1.3)
+
+[node name="projectile_particlesGPU" type="GPUParticles2D" parent="projectile_graphic"]
+rotation = 3.1415925
+process_material = SubResource("ParticleProcessMaterial_c8fcr")
+
+[node name="projectile_sprite" type="Sprite2D" parent="projectile_graphic"]
+rotation = 1.5707964
+texture = ExtResource("2_q3m7n")
+
+[node name="projectile_area2D" type="Area2D" parent="." node_paths=PackedStringArray("damage_calculator") groups=["damage"]]
+script = ExtResource("2_softn")
+damage_calculator = NodePath("../damageManager")
+
+[node name="projectile_collider" type="CollisionShape2D" parent="projectile_area2D"]
+position = Vector2(9, 0)
+shape = SubResource("CircleShape2D_q3m7n")
+
+[node name="damageManager" type="Node" parent="."]
+script = ExtResource("1_softn")
+base_damage = 400

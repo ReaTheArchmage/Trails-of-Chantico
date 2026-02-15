@@ -1,0 +1,84 @@
+[gd_scene load_steps=12 format=3 uid="uid://joopfslnq8og"]
+
+[ext_resource type="Texture2D" uid="uid://bri3ocbysiuan" path="res://sprites/underling_sheet.png" id="1_jxe7s"]
+[ext_resource type="Script" uid="uid://cuisv0eaxxk84" path="res://scripts/enemy.gd" id="1_x2efi"]
+[ext_resource type="Script" uid="uid://jovq1e0gqgud" path="res://scripts/enemy_health.gd" id="3_0iqiv"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x2efi"]
+atlas = ExtResource("1_jxe7s")
+region = Rect2(0, 0, 60, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0iqiv"]
+atlas = ExtResource("1_jxe7s")
+region = Rect2(60, 0, 60, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_80jmb"]
+atlas = ExtResource("1_jxe7s")
+region = Rect2(120, 0, 60, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_88wp5"]
+atlas = ExtResource("1_jxe7s")
+region = Rect2(180, 0, 60, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_46fpq"]
+atlas = ExtResource("1_jxe7s")
+region = Rect2(240, 0, 60, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jxvhr"]
+atlas = ExtResource("1_jxe7s")
+region = Rect2(300, 0, 60, 100)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_2maw5"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x2efi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0iqiv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_80jmb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_88wp5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_46fpq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jxvhr")
+}],
+"loop": true,
+"name": &"default",
+"speed": 10.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_uam0u"]
+radius = 16.0
+height = 64.0
+
+[node name="enemy_underling" type="RigidBody2D" node_paths=PackedStringArray("enemy_health", "sprite") groups=["enemy"]]
+script = ExtResource("1_x2efi")
+enemy_name = "Underling "
+enemy_health = NodePath("health_area")
+sprite = NodePath("underling_sprite(ANI)")
+momentum = 0.4
+move_speed = 400.0
+use_sine_movement = true
+sine_amplitude = 300.0
+sine_frequency = 4.0
+
+[node name="underling_sprite(ANI)" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_2maw5")
+autoplay = "default"
+frame_progress = 0.27861866
+
+[node name="health_area" type="Area2D" parent="." node_paths=PackedStringArray("enemy") groups=["damage", "enemy"]]
+script = ExtResource("3_0iqiv")
+enemy = NodePath("..")
+max_hp = 15
+
+[node name="health_collider" type="CollisionShape2D" parent="health_area"]
+shape = SubResource("CapsuleShape2D_uam0u")
+debug_color = Color(0.98, 0, 0.37566656, 0.23529412)

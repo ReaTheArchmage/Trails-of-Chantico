@@ -1,0 +1,245 @@
+[gd_scene load_steps=15 format=3 uid="uid://iyhd5x37pd6r"]
+
+[ext_resource type="Script" uid="uid://c5rvvnxwtyvc6" path="res://scripts/collision_check.gd" id="2_ef0hr"]
+[ext_resource type="Texture2D" uid="uid://cwskhkinrepyc" path="res://sprites/symbols.png" id="3_8d8bx"]
+[ext_resource type="Script" uid="uid://dgxxha58s4sh8" path="res://scripts/damage_manager.gd" id="3_ef0hr"]
+
+[sub_resource type="Animation" id="Animation_8d8bx"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Star:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Star2:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_ef0hr"]
+resource_name = "rotation"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 3.141592653589793]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Star:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, -3.141592653589793]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Star2:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, -3.141592653589793]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_8lrp4"]
+_data = {
+&"RESET": SubResource("Animation_8d8bx"),
+&"rotation": SubResource("Animation_ef0hr")
+}
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_8d8bx"]
+radius = 27.037048
+
+[sub_resource type="Gradient" id="Gradient_ef0hr"]
+colors = PackedColorArray(0, 0, 1, 1, 1, 0, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_8d8bx"]
+gradient = SubResource("Gradient_ef0hr")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_ef0hr"]
+particle_flag_disable_z = true
+gravity = Vector3(0, 98, 0)
+scale_max = 71.0
+color_ramp = SubResource("GradientTexture1D_8d8bx")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8lrp4"]
+atlas = ExtResource("3_8d8bx")
+region = Rect2(0, 0, 50, 50)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sxbdi"]
+atlas = ExtResource("3_8d8bx")
+region = Rect2(50, 0, 50, 50)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pexwv"]
+atlas = ExtResource("3_8d8bx")
+region = Rect2(100, 0, 50, 50)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_fi7gj"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8lrp4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sxbdi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pexwv")
+}],
+"loop": true,
+"name": &"default",
+"speed": 9.0
+}]
+
+[node name="Node2D" type="Node2D"]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_8lrp4")
+}
+autoplay = "rotation"
+
+[node name="Star" type="Sprite2D" parent="."]
+position = Vector2(0, 256)
+scale = Vector2(1.976, 1.976)
+
+[node name="Area2D" type="Area2D" parent="Star" node_paths=PackedStringArray("damage_calculator") groups=["damage"]]
+position = Vector2(-6.4437455e-07, -6.4437455e-07)
+scale = Vector2(0.6756757, 0.6756757)
+script = ExtResource("2_ef0hr")
+damage_calculator = NodePath("../../damageManager")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Star/Area2D"]
+position = Vector2(0, 4)
+shape = SubResource("CircleShape2D_8d8bx")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="Star"]
+process_material = SubResource("ParticleProcessMaterial_ef0hr")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Star"]
+sprite_frames = SubResource("SpriteFrames_fi7gj")
+autoplay = "default"
+frame = 2
+frame_progress = 0.04342362
+
+[node name="Star2" type="Sprite2D" parent="."]
+position = Vector2(0, -256)
+scale = Vector2(1.976, 1.976)
+
+[node name="Area2D" type="Area2D" parent="Star2" node_paths=PackedStringArray("damage_calculator") groups=["damage"]]
+position = Vector2(-6.4437455e-07, -6.4437455e-07)
+scale = Vector2(0.6756757, 0.6756757)
+script = ExtResource("2_ef0hr")
+damage_calculator = NodePath("../../damageManager")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Star2/Area2D"]
+position = Vector2(0, 4)
+shape = SubResource("CircleShape2D_8d8bx")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="Star2"]
+process_material = SubResource("ParticleProcessMaterial_ef0hr")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Star2"]
+scale = Vector2(0.7714994, 1.0797806)
+sprite_frames = SubResource("SpriteFrames_fi7gj")
+autoplay = "default"
+frame = 2
+frame_progress = 0.04342362
+
+[node name="damageManager" type="Node" parent="."]
+script = ExtResource("3_ef0hr")
+base_damage = 300
+critical_chance = 10
+critical_damage = 2.8
+
+[node name="Node2D" type="Node2D" parent="."]
+rotation = 1.5707964
+
+[node name="Star" type="Sprite2D" parent="Node2D"]
+position = Vector2(0, 256)
+scale = Vector2(1.976, 1.976)
+
+[node name="Area2D" type="Area2D" parent="Node2D/Star" node_paths=PackedStringArray("damage_calculator") groups=["damage"]]
+position = Vector2(-6.4437455e-07, -6.4437455e-07)
+scale = Vector2(0.6756757, 0.6756757)
+script = ExtResource("2_ef0hr")
+damage_calculator = NodePath("../../../damageManager")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D/Star/Area2D"]
+position = Vector2(0, 4)
+shape = SubResource("CircleShape2D_8d8bx")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="Node2D/Star"]
+process_material = SubResource("ParticleProcessMaterial_ef0hr")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Node2D/Star"]
+sprite_frames = SubResource("SpriteFrames_fi7gj")
+autoplay = "default"
+frame = 2
+frame_progress = 0.04342362
+
+[node name="Star2" type="Sprite2D" parent="Node2D"]
+position = Vector2(0, -256)
+scale = Vector2(1.976, 1.976)
+
+[node name="Area2D" type="Area2D" parent="Node2D/Star2" node_paths=PackedStringArray("damage_calculator") groups=["damage"]]
+position = Vector2(-6.4437455e-07, -6.4437455e-07)
+scale = Vector2(0.6756757, 0.6756757)
+script = ExtResource("2_ef0hr")
+damage_calculator = NodePath("../../../damageManager")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D/Star2/Area2D"]
+position = Vector2(0, 4)
+shape = SubResource("CircleShape2D_8d8bx")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="Node2D/Star2"]
+process_material = SubResource("ParticleProcessMaterial_ef0hr")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Node2D/Star2"]
+scale = Vector2(0.7714994, 1.0797806)
+sprite_frames = SubResource("SpriteFrames_fi7gj")
+autoplay = "default"
+frame = 2
+frame_progress = 0.04342362

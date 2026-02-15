@@ -1,0 +1,97 @@
+[gd_scene load_steps=12 format=3 uid="uid://c5oyof73v6djs"]
+
+[ext_resource type="Texture2D" uid="uid://cjwpvffofryt8" path="res://sprites/fire-burning-realistic-red-flame-transparent-png.png" id="1_vpdcx"]
+[ext_resource type="Texture2D" uid="uid://dnmt4b4ifuarn" path="res://sprites/skull.png" id="2_j15uc"]
+[ext_resource type="Script" uid="uid://c5rvvnxwtyvc6" path="res://scripts/collision_check.gd" id="3_84slv"]
+[ext_resource type="Script" uid="uid://dgxxha58s4sh8" path="res://scripts/damage_manager.gd" id="4_nxi8k"]
+
+[sub_resource type="Gradient" id="Gradient_vpdcx"]
+offsets = PackedFloat32Array(0, 0.4962963, 1)
+colors = PackedColorArray(0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_j15uc"]
+gradient = SubResource("Gradient_vpdcx")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_84slv"]
+particle_flag_disable_z = true
+gravity = Vector3(0, -20, 0)
+tangential_accel_min = -94.01
+tangential_accel_max = 82.03999
+scale_min = 0.14999999
+scale_max = 0.9
+color_ramp = SubResource("GradientTexture1D_j15uc")
+hue_variation_min = -1.0
+hue_variation_max = 0.99999994
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_56fam"]
+radius = 238.47221
+
+[sub_resource type="Animation" id="Animation_1hf1o"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Skull:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_nxi8k"]
+resource_name = "projectile"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Skull:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 6.283185307179586]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_56fam"]
+_data = {
+&"RESET": SubResource("Animation_1hf1o"),
+&"projectile": SubResource("Animation_nxi8k")
+}
+
+[node name="Node2D" type="Node2D"]
+
+[node name="GPUParticles2D2" type="GPUParticles2D" parent="."]
+texture = ExtResource("1_vpdcx")
+lifetime = 3.93
+speed_scale = 3.85
+process_material = SubResource("ParticleProcessMaterial_84slv")
+
+[node name="Skull" type="Sprite2D" parent="."]
+visible = false
+scale = Vector2(1.5702302, 1.5702302)
+texture = ExtResource("2_j15uc")
+
+[node name="Area2D" type="Area2D" parent="." node_paths=PackedStringArray("damage_calculator") groups=["damage"]]
+script = ExtResource("3_84slv")
+damage_calculator = NodePath("../damageManager")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(2, -37)
+shape = SubResource("CircleShape2D_56fam")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_56fam")
+}
+autoplay = "projectile"
+
+[node name="damageManager" type="Node" parent="."]
+script = ExtResource("4_nxi8k")
+base_damage = 130
+critical_chance = 45
+critical_damage = 1.5

@@ -1,0 +1,29 @@
+[gd_scene load_steps=5 format=3 uid="uid://caravv4kpms15"]
+
+[ext_resource type="Script" uid="uid://c5rvvnxwtyvc6" path="res://scripts/collision_check.gd" id="1_djw7t"]
+[ext_resource type="Script" uid="uid://dgxxha58s4sh8" path="res://scripts/damage_manager.gd" id="2_3jlwk"]
+[ext_resource type="Texture2D" uid="uid://cf8vd1iupq4o1" path="res://sprites/export/sharp1.png" id="3_f35k1"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_q3m7n"]
+radius = 26.019224
+
+[node name="projectile" type="Node2D" groups=["damage"]]
+
+[node name="projectile_area2D" type="Area2D" parent="." node_paths=PackedStringArray("damage_calculator") groups=["damage", "player"]]
+script = ExtResource("1_djw7t")
+damage_calculator = NodePath("damageManager")
+
+[node name="damageManager" type="Node" parent="projectile_area2D"]
+script = ExtResource("2_3jlwk")
+base_damage = 20
+additive_value = 30
+critical_chance = 60
+critical_damage = 8.0
+
+[node name="projectile_collider" type="CollisionShape2D" parent="projectile_area2D"]
+shape = SubResource("CircleShape2D_q3m7n")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+rotation = 1.5707964
+scale = Vector2(2, 2.0067883)
+texture = ExtResource("3_f35k1")

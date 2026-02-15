@@ -1,0 +1,184 @@
+[gd_scene load_steps=24 format=3 uid="uid://dchsmbq3myxgd"]
+
+[ext_resource type="Script" uid="uid://cuisv0eaxxk84" path="res://scripts/enemy.gd" id="1_uuoaa"]
+[ext_resource type="Texture2D" uid="uid://c7sxtrsfne0el" path="res://sprites/diceparticel.png" id="2_qmi6k"]
+[ext_resource type="Texture2D" uid="uid://q0tcxbbxp0ug" path="res://sprites/dice_spritesheet.png" id="3_hmbya"]
+[ext_resource type="Script" uid="uid://jovq1e0gqgud" path="res://scripts/enemy_health.gd" id="4_7olnq"]
+
+[sub_resource type="Gradient" id="Gradient_4ra3w"]
+offsets = PackedFloat32Array(0, 0.12154696, 0.9033149, 1)
+colors = PackedColorArray(0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_5uy6h"]
+gradient = SubResource("Gradient_4ra3w")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_c4w8v"]
+particle_flag_disable_z = true
+emission_shape = 1
+emission_sphere_radius = 187.15
+gravity = Vector3(0, 98, 0)
+radial_accel_min = -100.0
+radial_accel_max = 72.77
+color_ramp = SubResource("GradientTexture1D_5uy6h")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5uy6h"]
+atlas = ExtResource("3_hmbya")
+region = Rect2(0, 0, 225, 325)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c4w8v"]
+atlas = ExtResource("3_hmbya")
+region = Rect2(225, 0, 225, 325)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xwavj"]
+atlas = ExtResource("3_hmbya")
+region = Rect2(450, 0, 225, 325)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nenq2"]
+atlas = ExtResource("3_hmbya")
+region = Rect2(675, 0, 225, 325)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_md484"]
+atlas = ExtResource("3_hmbya")
+region = Rect2(900, 0, 225, 325)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ipns3"]
+atlas = ExtResource("3_hmbya")
+region = Rect2(1125, 0, 225, 325)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8qclf"]
+atlas = ExtResource("3_hmbya")
+region = Rect2(1350, 0, 225, 325)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w8i8w"]
+atlas = ExtResource("3_hmbya")
+region = Rect2(1575, 0, 225, 325)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_otmr2"]
+atlas = ExtResource("3_hmbya")
+region = Rect2(1800, 0, 225, 325)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wtq4b"]
+atlas = ExtResource("3_hmbya")
+region = Rect2(2025, 0, 225, 325)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j0cyh"]
+atlas = ExtResource("3_hmbya")
+region = Rect2(2250, 0, 225, 325)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g0wcc"]
+atlas = ExtResource("3_hmbya")
+region = Rect2(2475, 0, 225, 325)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s1ycm"]
+atlas = ExtResource("3_hmbya")
+region = Rect2(2700, 0, 225, 325)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_shcg2"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5uy6h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c4w8v")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xwavj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nenq2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_md484")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ipns3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8qclf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w8i8w")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_otmr2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wtq4b")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j0cyh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g0wcc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s1ycm")
+}],
+"loop": true,
+"name": &"default",
+"speed": 7.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_md0e3"]
+radius = 88.005684
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1feeo"]
+radius = 53.009434
+
+[node name="enemy_dice" type="RigidBody2D" node_paths=PackedStringArray("enemy_health", "sprite") groups=["enemy"]]
+z_index = 2
+script = ExtResource("1_uuoaa")
+enemy_name = "Dice "
+enemy_health = NodePath("health_area2D")
+sprite = NodePath("visuals/dice_sprite(ANI)")
+stun_duration = 0.1
+use_sine_movement = true
+
+[node name="visuals" type="Node2D" parent="." groups=["enemy"]]
+
+[node name="particles(GPU)" type="GPUParticles2D" parent="visuals"]
+visible = false
+amount = 5
+texture = ExtResource("2_qmi6k")
+speed_scale = 0.6
+explosiveness = 0.4
+randomness = 0.24
+process_material = SubResource("ParticleProcessMaterial_c4w8v")
+
+[node name="dice_sprite(ANI)" type="AnimatedSprite2D" parent="visuals"]
+z_index = 1
+sprite_frames = SubResource("SpriteFrames_shcg2")
+autoplay = "default"
+frame_progress = 0.35703364
+
+[node name="shadow_layer" type="AnimatedSprite2D" parent="visuals"]
+modulate = Color(0, 0, 0, 0.41960785)
+z_index = -2
+position = Vector2(-155, 118)
+rotation = -0.097120166
+skew = -1.3020157
+sprite_frames = SubResource("SpriteFrames_shcg2")
+autoplay = "default"
+frame_progress = 0.50651556
+
+[node name="health_area2D" type="Area2D" parent="." node_paths=PackedStringArray("enemy") groups=["damage", "enemy"]]
+position = Vector2(1, -2)
+script = ExtResource("4_7olnq")
+enemy = NodePath("..")
+max_hp = 150
+
+[node name="health_collider" type="CollisionShape2D" parent="health_area2D" groups=["damage", "enemy"]]
+z_index = 1
+position = Vector2(0, -41)
+shape = SubResource("CircleShape2D_md0e3")
+debug_color = Color(1, 0, 0, 0.27450982)
+
+[node name="rigidbody_collider" type="CollisionShape2D" parent="."]
+z_index = 2
+position = Vector2(5, -20)
+shape = SubResource("CircleShape2D_1feeo")
+debug_color = Color(0.51233333, 0.58, 0, 0.35686275)
+
+[connection signal="body_entered" from="health_area2D" to="visuals" method="_on_enemy_area_2d_body_entered"]
+[connection signal="body_entered" from="health_area2D" to="health_area2D" method="_on_body_entered"]

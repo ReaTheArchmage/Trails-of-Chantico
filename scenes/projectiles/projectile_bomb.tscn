@@ -1,0 +1,54 @@
+[gd_scene load_steps=8 format=3 uid="uid://gp1kjnh0nq82"]
+
+[ext_resource type="Script" uid="uid://c5rvvnxwtyvc6" path="res://scripts/collision_check.gd" id="1_4ljdr"]
+[ext_resource type="Texture2D" uid="uid://c7sxtrsfne0el" path="res://sprites/diceparticel.png" id="1_efury"]
+[ext_resource type="Script" uid="uid://dgxxha58s4sh8" path="res://scripts/damage_manager.gd" id="3_ko7jb"]
+
+[sub_resource type="Curve" id="Curve_bucua"]
+_limits = [-1.0, 1.0, 0.0, 1.0]
+_data = [Vector2(0, -0.48746085), 0.0, 0.0, 0, 0, Vector2(0.28183717, -1), 0.0, 0.0, 0, 0, Vector2(0.5052192, 1), 0.0, 0.0, 0, 0, Vector2(0.8141962, -0.40595615), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 5
+
+[sub_resource type="CurveTexture" id="CurveTexture_eneyf"]
+curve = SubResource("Curve_bucua")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_bucua"]
+particle_flag_align_y = true
+particle_flag_disable_z = true
+emission_shape = 1
+emission_sphere_radius = 128.0
+angle_min = -422.5
+angle_max = 432.6
+gravity = Vector3(0, 98, 0)
+scale_max = 6.23
+hue_variation_curve = SubResource("CurveTexture_eneyf")
+turbulence_enabled = true
+turbulence_noise_strength = 11.55
+turbulence_noise_scale = 10.0
+turbulence_noise_speed_random = 3.09
+turbulence_influence_max = 0.91800004
+turbulence_initial_displacement_min = -100.0
+turbulence_initial_displacement_max = 100.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_4ljdr"]
+radius = 224.10934
+
+[node name="Node2D" type="Node2D"]
+z_index = -1
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="."]
+texture = ExtResource("1_efury")
+process_material = SubResource("ParticleProcessMaterial_bucua")
+
+[node name="Area2D" type="Area2D" parent="." node_paths=PackedStringArray("damage_calculator") groups=["damage"]]
+script = ExtResource("1_4ljdr")
+damage_calculator = NodePath("../damageManager")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" groups=["damage"]]
+shape = SubResource("CircleShape2D_4ljdr")
+
+[node name="damageManager" type="Node" parent="."]
+script = ExtResource("3_ko7jb")
+base_damage = 200
+critical_chance = 30
+critical_damage = 2.4

@@ -1,0 +1,908 @@
+[gd_scene load_steps=32 format=3 uid="uid://dck6bcykl5q0g"]
+
+[ext_resource type="Texture2D" uid="uid://drvywtdrsjrxf" path="res://sprites/camera.png" id="1_5kp1u"]
+[ext_resource type="Script" uid="uid://bcjawtvxg5i4g" path="res://scenes/cutscenes/script/cutscene_control.gd" id="1_i80uj"]
+[ext_resource type="Texture2D" uid="uid://crjaoncnlycbg" path="res://sprites/player_anim_spritesheet.png" id="1_niam6"]
+[ext_resource type="Texture2D" uid="uid://c5m5s6g1ave4e" path="res://sprites/3d-rendering-of-a-gothic-arched-room-with-small-grand-piano-and-a-sofa-in-a-castle-or-palace.png" id="2_5kp1u"]
+[ext_resource type="Texture2D" uid="uid://cylfrdoplutcx" path="res://sprites/Toribius.png" id="3_asmnr"]
+[ext_resource type="Texture2D" uid="uid://dof7c8iu622x4" path="res://sprites/click.png" id="5_5kp1u"]
+[ext_resource type="Texture2D" uid="uid://bvw4ypwg5bese" path="res://sprites/flare.png" id="5_asmnr"]
+[ext_resource type="Shader" uid="uid://cjfexnsg0tcnm" path="res://scripts/shaders/pixel_filter.gdshader" id="5_ct277"]
+[ext_resource type="Texture2D" uid="uid://bn6uu2jt0lox8" path="res://sprites/xtoribus.png" id="7_sbxke"]
+[ext_resource type="Texture2D" uid="uid://vk6y7csm31ui" path="res://sprites/pic2.png" id="9_ct277"]
+[ext_resource type="Texture2D" uid="uid://bbblicp10nhvq" path="res://sprites/camera2.png" id="10_nrjiy"]
+[ext_resource type="Texture2D" uid="uid://dsq8u481bmxw8" path="res://sprites/heart.png" id="11_ry3vn"]
+[ext_resource type="Texture2D" uid="uid://cui4lm4irryjt" path="res://sprites/newspaper.png" id="12_qfj6e"]
+[ext_resource type="FontFile" uid="uid://cf570o3buecga" path="res://sprites/fonts/BodoniXT.ttf" id="13_22y2t"]
+[ext_resource type="Texture2D" uid="uid://0i3gjraar8md" path="res://sprites/news2.png" id="14_0wphd"]
+[ext_resource type="Texture2D" uid="uid://d2vylfr4uaf24" path="res://sprites/news1.png" id="15_i80uj"]
+[ext_resource type="Texture2D" uid="uid://cwoe2fpfruq1a" path="res://sprites/demonstuidio.png" id="17_06ipk"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_j5n36"]
+shader = ExtResource("5_ct277")
+shader_parameter/pixel_size = 4.16800015048
+shader_parameter/enable_bw = true
+shader_parameter/enable_glow = false
+shader_parameter/glow_strength = 0.3
+shader_parameter/glow_radius = 2.0
+shader_parameter/enable_scanlines = false
+shader_parameter/scanline_intensity = 0.15
+shader_parameter/scanline_count = 300.0
+shader_parameter/enable_dithering = false
+shader_parameter/dither_strength = 0.02
+shader_parameter/enable_vignette = false
+shader_parameter/vignette_strength = 0.3
+
+[sub_resource type="Curve" id="Curve_ct277"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.074285716, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_nrjiy"]
+curve = SubResource("Curve_ct277")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_ry3vn"]
+particle_flag_disable_z = true
+emission_shape_offset = Vector3(0, 1.235, 0)
+emission_shape = 3
+emission_box_extents = Vector3(340, 1, 1)
+angle_min = -155.49998
+angle_max = 1.0728835e-05
+gravity = Vector3(0, 500, 0)
+radial_accel_min = -15.960002
+radial_accel_max = 32.859997
+tangential_accel_min = -16.900002
+tangential_accel_max = 27.229998
+scale_min = 0.099999994
+scale_max = 0.75
+scale_curve = SubResource("CurveTexture_nrjiy")
+hue_variation_min = -0.92
+hue_variation_max = 0.99999994
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_22y2t"]
+particle_flag_disable_z = true
+emission_shape_scale = Vector3(10.53, 8.32, 1)
+emission_shape = 3
+emission_box_extents = Vector3(1, 1, 1)
+gravity = Vector3(0, 98, 0)
+scale_min = 0.0
+scale_max = 5.83
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_nrjiy"]
+particle_flag_disable_z = true
+emission_shape_scale = Vector3(100, 100, 100)
+emission_shape = 3
+emission_box_extents = Vector3(1, 1, 1)
+gravity = Vector3(0, 0, 0)
+linear_accel_min = -13.140002
+linear_accel_max = 64.78999
+scale_min = 0.099999994
+scale_max = 0.7
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_qfj6e"]
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(100, 1, 1)
+gravity = Vector3(0, 98, 0)
+scale_min = 7.75
+scale_max = 20.449999
+
+[sub_resource type="LabelSettings" id="LabelSettings_c0kv6"]
+font = ExtResource("13_22y2t")
+font_size = 94
+font_color = Color(0, 0, 0, 1)
+outline_size = 3
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_06ipk"]
+font = ExtResource("13_22y2t")
+font_size = 23
+font_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_iehlr"]
+font = ExtResource("13_22y2t")
+font_size = 46
+font_color = Color(0, 0, 0, 1)
+outline_size = 3
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="Animation" id="Animation_5kp1u"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Click:modulate:a")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("../pic 2:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-1254, -178)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("../pic 2:scale")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.146, 0.146)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("../pic 2:rotation")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("../pic 2:modulate:a")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1.0]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Flare:modulate:a")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0.0]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("../pic 2/Click:modulate:a")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0.0]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("../particles:modulate:a")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1.0]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("../particles/GPUParticles2D:speed_scale")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.6]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("../cam/Camera2D/CanvasLayer/ColorRect:material:shader_parameter/pixel_size")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [4.16800015048]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("../newspaper:visible")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/13/type = "value"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("../newspaper:scale")
+tracks/13/interp = 1
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/14/type = "value"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath("../newspaper:rotation")
+tracks/14/interp = 1
+tracks/14/loop_wrap = true
+tracks/14/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/15/type = "value"
+tracks/15/imported = false
+tracks/15/enabled = true
+tracks/15/path = NodePath("../newspaper:position")
+tracks/15/interp = 1
+tracks/15/loop_wrap = true
+tracks/15/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(615, 322)]
+}
+tracks/16/type = "value"
+tracks/16/imported = false
+tracks/16/enabled = true
+tracks/16/path = NodePath("../newspaper:modulate")
+tracks/16/interp = 1
+tracks/16/loop_wrap = true
+tracks/16/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/17/type = "value"
+tracks/17/imported = false
+tracks/17/enabled = true
+tracks/17/path = NodePath("../Demonstuidio:modulate")
+tracks/17/interp = 1
+tracks/17/loop_wrap = true
+tracks/17/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/18/type = "value"
+tracks/18/imported = false
+tracks/18/enabled = true
+tracks/18/path = NodePath("../cam/Camera2D/CanvasLayer/ColorRect:modulate")
+tracks/18/interp = 1
+tracks/18/loop_wrap = true
+tracks/18/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_niam6"]
+resource_name = "anim1"
+length = 80.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(9.933333, 10.200001, 11.166667, 17.1, 17.5, 17.733334),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 900), Vector2(70, 174.64), Vector2(0, 0), Vector2(0, 200), Vector2(0, 0), Vector2(-3000, 500)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = false
+tracks/1/keys = {
+"times": PackedFloat32Array(10.333334, 11.166667, 17.1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1, 1), Vector2(5.495, 5.495)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Click:modulate:a")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(10.066667, 10.133333, 10.266666, 10.433333, 10.532604, 19),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0.0, 1.0, 0.0, 1.0, 0.0, 0.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Flare:modulate:a")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(9.933333, 10, 10.133333, 10.3, 10.399271, 18.5, 18.533333, 18.8, 18.833334),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0.0, 1.0, 0.0, 1.0, 0.0, 1.0, 0.0, 1.0, 0.0]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("../pic 2:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(18.4, 18.733334, 22.699999, 25.666666, 26.213003),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1000, -178), Vector2(400, 90), Vector2(300, 90), Vector2(397.12, 53.775), Vector2(900, 90)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("../pic 2:scale")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(18.4, 22.766666, 25.666666, 26.213003),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0.146, 0.146), Vector2(0.686, 0.686), Vector2(0.686, 0.686), Vector2(0.046, 0.046)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("../pic 2:rotation")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(18.866667, 22.766666, 25.666666, 26.213003),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.9337511498169664, 1.1274826967883371, -3.6215581978882336]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("../pic 2:modulate:a")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(9.933333, 18.4, 18.5, 25.646336, 26.213003),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.0, 1.0, 1.0, 0.0]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("../pic 2/Click:modulate:a")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(9.933333, 18.266666, 18.733334, 18.766666, 18.966667, 19),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.0, 0.0, 1.0, 1.0, 0.0]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("../particles:modulate:a")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(9.933333, 26.199999, 26.466665, 33.033333, 38.9),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.0, 1.0, 1.0, 0.0]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("../particles/GPUParticles2D:speed_scale")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(26.166666, 26.3, 31.733332),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.6, 0.6, 3.55]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("../cam/Camera2D/CanvasLayer/ColorRect:material:shader_parameter/pixel_size")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0.06666667, 6.0333333, 33.033333, 38.9, 40.633335),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [4.16800015048, 4.16800015048, 4.16800015048, 46.330002153175, 3.000000095]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("../newspaper:visible")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(6.0333333, 41.833336),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/13/type = "value"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("../newspaper:rotation")
+tracks/13/interp = 1
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"times": PackedFloat32Array(41.833336, 42.56667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [-17.453292519943297, 0.01745329251994329]
+}
+tracks/14/type = "value"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath("../newspaper:scale")
+tracks/14/interp = 1
+tracks/14/loop_wrap = true
+tracks/14/keys = {
+"times": PackedFloat32Array(41.833336, 42.56667, 45.56667, 46.100002),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0.02, 0.02), Vector2(1.375, 1.375), Vector2(1.375, 1.375), Vector2(9.64, 9.64)]
+}
+tracks/15/type = "value"
+tracks/15/imported = false
+tracks/15/enabled = true
+tracks/15/path = NodePath("../newspaper:position")
+tracks/15/interp = 1
+tracks/15/loop_wrap = true
+tracks/15/keys = {
+"times": PackedFloat32Array(41.833336, 42.56667, 45.56489, 46.100002, 65.13333),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(615, 322), Vector2(200, 0), Vector2(200, 0), Vector2(3200, 1700), Vector2(3200, 0)]
+}
+tracks/16/type = "value"
+tracks/16/imported = false
+tracks/16/enabled = true
+tracks/16/path = NodePath("../newspaper:modulate")
+tracks/16/interp = 1
+tracks/16/loop_wrap = true
+tracks/16/keys = {
+"times": PackedFloat32Array(6.0333333, 41.86667, 42.600002, 69.333336, 70.833336),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/17/type = "value"
+tracks/17/imported = false
+tracks/17/enabled = true
+tracks/17/path = NodePath("../Demonstuidio:modulate")
+tracks/17/interp = 1
+tracks/17/loop_wrap = true
+tracks/17/keys = {
+"times": PackedFloat32Array(0.06666667, 2.1333334, 2.7, 5.133333, 5.7, 6.0333333),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 1), Color(0, 0, 0, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(0, 0, 0, 1), Color(0, 0, 0, 0)]
+}
+tracks/18/type = "value"
+tracks/18/imported = false
+tracks/18/enabled = true
+tracks/18/path = NodePath("../cam/Camera2D/CanvasLayer/ColorRect:modulate")
+tracks/18/interp = 1
+tracks/18/loop_wrap = true
+tracks/18/keys = {
+"times": PackedFloat32Array(0.16666667, 5.9666667, 6.0333333),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_asmnr"]
+resource_name = "anim1"
+length = 20.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.6),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(-70.44, 200), Vector2(-10000, 309.225)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = false
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(5.495, 5.495)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Click:modulate:a")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Flare:modulate:a")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_asmnr"]
+_data = {
+&"RESET": SubResource("Animation_5kp1u"),
+&"anim1": SubResource("Animation_niam6"),
+&"anim1 (2)": SubResource("Animation_asmnr")
+}
+
+[node name="Node2D" type="Node2D"]
+position = Vector2(3, 0)
+script = ExtResource("1_i80uj")
+
+[node name="pic 1" type="Node2D" parent="."]
+
+[node name="Polygon2D2" type="Polygon2D" parent="pic 1"]
+z_index = 1
+position = Vector2(0, -8.189263)
+color = Color(0, 0, 0, 1)
+polygon = PackedVector2Array(-166, -230, -110, -87, -68, 163, 231, 156, 214, 30, 178, -144, 156, -174, 282, -368, 588, -113, 1081, 621, 2792, 1919, -3307, 1880, -3350, -787, -1262.5789, -787.5975, -327, -358)
+
+[node name="Polygon2D3" type="Polygon2D" parent="pic 1"]
+z_index = 1
+position = Vector2(121, -6.000001)
+rotation = 3.0475087
+color = Color(0, 0, 0, 1)
+polygon = PackedVector2Array(-166, -230, -95.60463, -99.78352, -68, 163, 231, 156, 214, 30, 198.16348, -141.13902, 156, -174, 282, -368, 588, -113, 3360.6035, 982.05585, 3308.7617, 2478.805, -66.26278, 2086.0005, -2965.9321, 1945.9712, -2494.3464, -2200.0623, -327, -358)
+
+[node name="Camera" type="Sprite2D" parent="pic 1"]
+z_index = 3
+position = Vector2(59, 27.000002)
+scale = Vector2(0.70752496, 0.70752496)
+texture = ExtResource("1_5kp1u")
+
+[node name="3dRenderingOfAGothicArchedRoomWithSmallGrandPianoAndASofaInACastleOrPalace" type="Sprite2D" parent="pic 1"]
+modulate = Color(0.5409905, 0.5409905, 0.5409905, 1)
+position = Vector2(89, -70)
+rotation = -0.047068622
+texture = ExtResource("2_5kp1u")
+
+[node name="Polygon2D" type="Polygon2D" parent="pic 1"]
+z_index = 2
+position = Vector2(73, -33.000004)
+rotation = -0.09938493
+scale = Vector2(0.70043206, 0.70043206)
+offset = Vector2(-1489.9435, -397.85956)
+texture = ExtResource("1_niam6")
+polygon = PackedVector2Array(1438.7463, 280.1599, 1473.3542, 277.0058, 1508.6406, 277.0058, 1533.1304, 295.96564, 1533.3938, 330.98868, 1536.5537, 373.64832, 1559.6073, 468.28305, 1543.0675, 550.558, 1499.3855, 584.4858, 1434.9226, 562.8568, 1428.1371, 484.39874, 1401.843, 432.23474, 1436.6191, 348.2648)
+uv = PackedVector2Array(1438.7463, 280.1599, 1473.3542, 277.0058, 1508.6406, 277.0058, 1533.1304, 295.96564, 1533.3938, 330.98868, 1536.5537, 373.64832, 1559.6073, 468.28305, 1543.0675, 550.558, 1499.3855, 584.4858, 1434.9226, 562.8568, 1428.1371, 484.39874, 1401.843, 432.23474, 1436.6191, 348.2648)
+
+[node name="Toribius" type="Sprite2D" parent="pic 1"]
+z_index = 1
+position = Vector2(18.562323, -14.922655)
+rotation = -0.09938493
+scale = Vector2(0.5735356, 0.5735356)
+texture = ExtResource("3_asmnr")
+
+[node name="Flare" type="Sprite2D" parent="pic 1"]
+modulate = Color(1, 1, 1, 0)
+z_index = 2
+position = Vector2(280.52646, -24.753784)
+scale = Vector2(6.6255393, 6.7685976)
+texture = ExtResource("5_asmnr")
+
+[node name="Click" type="Sprite2D" parent="pic 1"]
+z_index = 1
+position = Vector2(504.99997, -107.51047)
+scale = Vector2(0.8507637, 0.8507637)
+texture = ExtResource("5_5kp1u")
+
+[node name="Xtoribus" type="Sprite2D" parent="pic 1"]
+z_index = 3
+position = Vector2(121.00001, 134.60124)
+rotation = -0.4569545
+scale = Vector2(0.3908291, 0.3908291)
+texture = ExtResource("7_sbxke")
+
+[node name="cam" type="Node2D" parent="." groups=["player"]]
+position = Vector2(174.743, -43.1718)
+rotation = -0.09938493
+scale = Vector2(1.0279, 1.0279)
+
+[node name="Camera2D" type="Camera2D" parent="cam"]
+position = Vector2(1000, 0)
+rotation = -0.0016611955
+offset = Vector2(-1000, 200)
+zoom = Vector2(0.735, 0.735)
+position_smoothing_enabled = true
+position_smoothing_speed = 20.0
+drag_vertical_offset = -1.0
+editor_draw_limits = true
+editor_draw_drag_margin = true
+
+[node name="CanvasLayer" type="CanvasLayer" parent="cam/Camera2D"]
+layer = 2
+offset = Vector2(-1.155, 0)
+transform = Transform2D(1, 0, 0, 1, -1.155, 0)
+
+[node name="ColorRect" type="ColorRect" parent="cam/Camera2D/CanvasLayer"]
+material = SubResource("ShaderMaterial_j5n36")
+offset_left = -2.615
+offset_right = 639.64
+offset_bottom = 375.515
+scale = Vector2(8.66, 8.66)
+
+[node name="pic 2" type="Node2D" parent="."]
+position = Vector2(-1254, -178)
+scale = Vector2(0.146, 0.146)
+
+[node name="Camera" type="Sprite2D" parent="pic 2"]
+z_index = 5
+position = Vector2(36.05957, 82.91815)
+rotation = -0.92735505
+scale = Vector2(3.9146013, 3.9146013)
+texture = ExtResource("1_5kp1u")
+
+[node name="Pic2" type="Sprite2D" parent="pic 2"]
+z_index = 3
+position = Vector2(-239.72601, -6.8493576)
+rotation = 2.0850596
+scale = Vector2(-2.9642103, -3.0873446)
+texture = ExtResource("9_ct277")
+
+[node name="Click" type="Sprite2D" parent="pic 2"]
+modulate = Color(1, 1, 1, 0)
+z_index = 1
+position = Vector2(-3536.3696, -375.08667)
+rotation = -0.27124828
+scale = Vector2(5.4903097, 5.4903097)
+texture = ExtResource("5_5kp1u")
+
+[node name="Polygon2D" type="Polygon2D" parent="pic 2"]
+z_index = 5
+position = Vector2(899.8953, -133.41913)
+rotation = -1.4189796
+scale = Vector2(3.8805876, 3.8805876)
+offset = Vector2(-308.48083, -210.71094)
+texture = ExtResource("7_sbxke")
+polygon = PackedVector2Array(249.5, 220, 282.5, 169, 303.6781, 174.96175, 336.21185, 221.4503, 289.07883, 231.38943, 239.97902, 240.54738, 245.5, 227)
+uv = PackedVector2Array(249.5, 220, 282.5, 169, 341.5, 170, 360.5, 216, 329.5, 245, 233.5, 252, 245.5, 227)
+
+[node name="Polygon2D2" type="Polygon2D" parent="pic 2"]
+z_index = 5
+position = Vector2(804.2767, 56.291275)
+rotation = -2.076003
+scale = Vector2(3.8805895, 3.8805895)
+offset = Vector2(-308.48083, -210.71094)
+texture = ExtResource("7_sbxke")
+polygon = PackedVector2Array(249.5, 220, 282.5, 169, 303.6781, 174.96175, 336.21185, 221.4503, 289.07883, 231.38943, 239.97902, 240.54738, 245.5, 227)
+uv = PackedVector2Array(249.5, 220, 282.5, 169, 341.5, 170, 360.5, 216, 329.5, 245, 233.5, 252, 245.5, 227)
+
+[node name="particles" type="Node2D" parent="."]
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="particles"]
+z_index = 6
+position = Vector2(132, -297)
+scale = Vector2(4.566699, 4.566699)
+amount = 16
+texture = ExtResource("10_nrjiy")
+lifetime = 3.0
+speed_scale = 0.6
+process_material = SubResource("ParticleProcessMaterial_ry3vn")
+
+[node name="GPUParticles2D4" type="GPUParticles2D" parent="particles"]
+z_index = 6
+position = Vector2(641.99994, 326)
+scale = Vector2(63.026657, 63.026657)
+texture = ExtResource("11_ry3vn")
+lifetime = 0.6
+explosiveness = 0.5
+process_material = SubResource("ParticleProcessMaterial_22y2t")
+
+[node name="GPUParticles2D2" type="GPUParticles2D" parent="particles"]
+z_index = 6
+position = Vector2(95, -68)
+scale = Vector2(7.938933, 7.938933)
+texture = ExtResource("5_5kp1u")
+lifetime = 0.6
+explosiveness = 0.5
+process_material = SubResource("ParticleProcessMaterial_nrjiy")
+
+[node name="GPUParticles2D3" type="GPUParticles2D" parent="particles"]
+z_index = 6
+position = Vector2(-46, 110)
+scale = Vector2(63.026657, 63.026657)
+texture = ExtResource("5_asmnr")
+lifetime = 0.21
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_qfj6e")
+
+[node name="newspaper" type="Node2D" parent="."]
+position = Vector2(615, 322)
+
+[node name="Newspaper" type="Sprite2D" parent="newspaper"]
+z_index = 2
+position = Vector2(-4.9999924, 5)
+scale = Vector2(1.3199358, 1.3199358)
+texture = ExtResource("12_qfj6e")
+
+[node name="title" type="Label" parent="newspaper"]
+z_index = 3
+offset_left = -481.0
+offset_top = -343.00003
+offset_right = 459.0
+offset_bottom = -235.00003
+scale = Vector2(0.8800012, 1.2399994)
+text = "SCIENTIST GOT BUSTED"
+label_settings = SubResource("LabelSettings_c0kv6")
+
+[node name="text" type="Label" parent="newspaper"]
+z_index = 2
+offset_left = -433.00003
+offset_top = -177.0
+offset_right = -83.00003
+offset_bottom = 420.0
+scale = Vector2(0.67693526, 0.67693526)
+text = "The famous scientist Toribus Rome
+got arrested yesterday night, at 5pm.
+The accuse has been confirmed:
+He tried to help a fugitive to escape
+the royal castle where the scientist
+worked. They succesfully escaped 
+and alegedly rebuilt their life with
+fake identities in Terua City, SU.
+The fugitive then became his wife.
+For now her posiition is uknown but
+you know, stuff. We are a very serius
+paper, like, you have no idea how 
+serious we are about stuff, you would
+be amazed by the level of seriousness
+serious we are about stuff, you would
+be amazed the level of seriousness
+serious we about stuff, you would
+be amazed by the level  seriousness
+serious we are stuff,  would
+He tried to help a fugitive to escape
+the royal castle where the scientist
+worked. They succesfully escaped 
+and alegedly rebuilt their life with
+fake identities in Terua City, SO."
+label_settings = SubResource("LabelSettings_06ipk")
+
+[node name="title2" type="Label" parent="newspaper"]
+z_index = 2
+offset_left = -141.0
+offset_top = -398.0
+offset_right = 909.0
+offset_bottom = -290.0
+scale = Vector2(0.8800012, 1.2399994)
+text = "Very Serious News"
+label_settings = SubResource("LabelSettings_iehlr")
+
+[node name="picture" type="Node2D" parent="newspaper"]
+
+[node name="News2" type="Sprite2D" parent="newspaper"]
+z_index = 1
+position = Vector2(118, 70)
+scale = Vector2(1.2292814, 1.4692826)
+texture = ExtResource("14_0wphd")
+
+[node name="News1" type="Sprite2D" parent="newspaper"]
+z_index = 1
+position = Vector2(202, 34)
+scale = Vector2(1.699943, 1.699943)
+texture = ExtResource("15_i80uj")
+
+[node name="bg" type="ColorRect" parent="."]
+z_index = -5
+offset_left = -111353.99
+offset_top = -63868.0
+offset_right = -111313.99
+offset_bottom = -63828.0
+scale = Vector2(8038.3057, 7088.9746)
+color = Color(0, 0, 0, 1)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("../pic 1")
+libraries = {
+&"": SubResource("AnimationLibrary_asmnr")
+}
+autoplay = "anim1"
+
+[node name="Demonstuidio" type="Sprite2D" parent="."]
+z_index = 10
+position = Vector2(200, 0)
+scale = Vector2(1.2, 1.2)
+texture = ExtResource("17_06ipk")

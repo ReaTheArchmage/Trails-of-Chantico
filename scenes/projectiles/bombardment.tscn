@@ -1,0 +1,24 @@
+[gd_scene load_steps=4 format=3 uid="uid://d4mq0bn20uibl"]
+
+[ext_resource type="Script" uid="uid://c5rvvnxwtyvc6" path="res://scripts/collision_check.gd" id="2_tpvt2"]
+[ext_resource type="Script" uid="uid://dgxxha58s4sh8" path="res://scripts/damage_manager.gd" id="3_30tv8"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tpvt2"]
+size = Vector2(1507, 731)
+
+[node name="Node2D" type="Node2D"]
+scale = Vector2(1.76, 1.76)
+
+[node name="Area2D" type="Area2D" parent="." node_paths=PackedStringArray("damage_calculator")]
+script = ExtResource("2_tpvt2")
+damage_calculator = NodePath("../damageManager")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(0.5, 1.5)
+shape = SubResource("RectangleShape2D_tpvt2")
+
+[node name="damageManager" type="Node" parent="."]
+script = ExtResource("3_30tv8")
+base_damage = 1
+critical_chance = 3
+critical_damage = 3.0

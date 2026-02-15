@@ -1,0 +1,58 @@
+[gd_scene load_steps=6 format=3 uid="uid://ddmsdxvrtsrec"]
+
+[ext_resource type="Script" uid="uid://cuisv0eaxxk84" path="res://scripts/enemy.gd" id="1_s2i4h"]
+[ext_resource type="Script" uid="uid://jovq1e0gqgud" path="res://scripts/enemy_health.gd" id="2_55s7v"]
+[ext_resource type="PackedScene" uid="uid://joopfslnq8og" path="res://scenes/underling.tscn" id="3_55s7v"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_a52nq"]
+size = Vector2(40, 40)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_s2i4h"]
+
+[node name="RigidBody2D" type="RigidBody2D" node_paths=PackedStringArray("enemy_health") groups=["enemy"]]
+script = ExtResource("1_s2i4h")
+enemy_health = NodePath("Node2D/Area2D")
+
+[node name="Node2D" type="Node2D" parent="."]
+
+[node name="ColorRect" type="ColorRect" parent="Node2D"]
+offset_left = -40.0
+offset_top = -40.0
+offset_right = 41.0
+offset_bottom = 41.0
+
+[node name="Area2D" type="Area2D" parent="Node2D" node_paths=PackedStringArray("enemy") groups=["damage", "enemy"]]
+script = ExtResource("2_55s7v")
+enemy = NodePath("../..")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D/Area2D"]
+shape = SubResource("RectangleShape2D_a52nq")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_s2i4h")
+
+[node name="enemy_underling" parent="." instance=ExtResource("3_55s7v")]
+self_modulate = Color(0, 0.083333254, 1, 1)
+position = Vector2(0, -190)
+scale = Vector2(2.0343642, 2.0343642)
+move_speed = 0.0
+
+[node name="enemy_underling2" parent="." instance=ExtResource("3_55s7v")]
+self_modulate = Color(0, 0.083333254, 1, 1)
+position = Vector2(1, 190)
+scale = Vector2(2.0343642, 2.0343642)
+move_speed = 0.0
+
+[node name="enemy_underling3" parent="." instance=ExtResource("3_55s7v")]
+self_modulate = Color(0, 0.083333254, 1, 1)
+position = Vector2(190, 0)
+rotation = 1.5636065
+scale = Vector2(2.0343642, 2.0343642)
+move_speed = 0.0
+
+[node name="enemy_underling4" parent="." instance=ExtResource("3_55s7v")]
+self_modulate = Color(0, 0.083333254, 1, 1)
+position = Vector2(-190, 0)
+rotation = 1.5636065
+scale = Vector2(2.0343642, 2.0343642)
+move_speed = 0.0
